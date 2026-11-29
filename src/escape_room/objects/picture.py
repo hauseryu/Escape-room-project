@@ -8,7 +8,7 @@ class Picture:
     """A picture frame on the back wall (``z = 4``).
     """
 
-    def __init__(self, room_data,index,image_path,room_state):
+    def __init__(self, room_data,index,image_path,room_state,next_room_callback = None):
 
         # evaluate room data
         try:
@@ -79,6 +79,8 @@ class Picture:
             clickable_in_dark = room_data["picture"][index]["clickable_in_dark"]
         except:
             clickable_in_dark = False
+        if next_room_callback != None:
+            ContextManager().set_next_room_callback(next_room_callback)
         shift_coordinates = (x-5.05,y-2.35,z-4.0)            
 
         # set attributes

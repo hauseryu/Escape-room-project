@@ -524,10 +524,18 @@ hotel_room_10 = {
                  {"coord":(-2,0,3),"image": "trapdoor.png", "is_riddle": False,  
                   "direction": "front","unique_id": "picture22", "pic_move_coord": (1020,970), 
                   "pic_resize": (300,130), # original size 1247, 420
-                  "draw_frame": False, "show": False},                                                      
+                  "draw_frame": False, "show": False, "is_clickable": True, "action_sequence": "next_room_secret_room"},
                  {"coord":(-2,0,3),"image": "trapdoor_hints.png", "is_riddle": False,  
                   "direction": "front","unique_id": "picture21", "pic_move_coord": (1020,970), 
                   "pic_resize": (300,130), # original size 1247, 420
+                  "draw_frame": False, "show": False},                                                      
+                 {"coord":(-2,0,3),"image": "trapdoor_outline.png", "is_riddle": False,  
+                  "direction": "front","unique_id": "picture23", "pic_move_coord": (1020,970), 
+                  "pic_resize": (300,130), # original size 1247, 420
+                  "draw_frame": False, "show": False, "is_clickable": True, "action_sequence": "unlock_trapdoor"},                                                      
+                 {"coord":(-2,0,3),"image": "trapdoor_open.png", "is_riddle": False,  
+                  "direction": "front","unique_id": "picture24", "pic_move_coord": (960,870), 
+                  "pic_resize": (400,300), # original size 1913, 1008
                   "draw_frame": False, "show": False},                                                      
                 ]              
 }

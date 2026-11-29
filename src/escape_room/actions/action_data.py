@@ -178,7 +178,7 @@ open_bedside_table_drawer = [
 
 unlock_picture = [
     [action.stop_sequence_conditionally,action.check_is_selected_inventory,"magnet","magnet1"],    
-    [action.set_object_state_complex,"picture","picture10","opened","closed","picture","picture13",
+    [action.set_object_state_complex,"picture","picture10","opened","closed","picture","picture13",True,
      [(98,45,111,56),(118,59,137,73),(49,84,55,90),(86,74,100,85),(30,34,46,49)]], # unlock picture (complex action)
     [action.stop_sequence_conditionally,action.check_object_state,"picture","picture10","opened"],
     [action.play_sound,"mechanics_creak.wav"],
@@ -237,7 +237,9 @@ move_carpet2 = [
     [action.time_elapse,1],
     [action.show_picture,"picture9"], # show table  
     [action.show_picture,"picture11"], # show chair
+    [action.show_picture,"picture23"], # show trapdoor outline
     [action.stop_sequence_conditionally,action.check_object_state,"picture","picture7","closed"],
+    [action.hide_picture,"picture23"], # hide trapdoor outline
     [action.show_picture,"picture21"], # show trapdoor hints
 ]
 
@@ -250,6 +252,27 @@ show_number_riddle = [
 hide_number_riddle = [
     [action.hide_picture,"picture19"], # hide magnifying glass   
     [action.hide_picture,"picture20"], # hide riddle
+]
+
+unlock_trapdoor = [
+    [action.stop_sequence_conditionally,action.check_is_selected_inventory,"poker","poker1"],    
+    [action.set_object_state_complex,"picture","picture21","opened","closed","picture","picture23",False,
+     [(27,14,45,31),(189,22,205,40),(38,84,57,101),(166,71,184,91),(245,100,262,117)]], # unlock trapdoor (complex action)
+    [action.stop_sequence_conditionally,action.check_object_state,"picture","picture21","opened"],
+    [action.play_sound,"mechanics_creak.wav"],
+    [action.time_elapse,1], 
+    [action.stop_sequence_conditionally,action.check_object_state,"picture","picture23",{0:"opened",1:"opened",2:"opened",3:"opened",4:"opened"}],
+    [action.play_sound,"long_creak.wav"],
+    [action.hide_picture,"picture21"], # hide trapdoor hints
+    [action.show_picture,"picture22"], # show trapdoor
+]
+
+next_room_secret_room = [
+    [action.stop_sequence_conditionally,action.check_is_selected_inventory,"key","key3"], # check if magnifier is selected in inventory
+    [action.hide_picture,"picture22"], # hide trapdoor hints
+    [action.show_picture,"picture24"], # show magnifying glass big  
+    [action.time_elapse,2],
+    [action.goto_next_room,"doorway"],
 ]
 
 game_over = [
