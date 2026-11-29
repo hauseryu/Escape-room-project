@@ -39,6 +39,9 @@ check_metal_cassette_open = [
     [action.check_object_state,"metal_cassette","metal_cassette1","opened"] 
 ]
 
+check_key_shelf_open = [
+    [action.check_object_state,"key_shelf","key_shelf1","active"]]
+
 check_client_not_yet_in_room = [
     [action.check_figure_not_yet_in_room,"Mortimer Jackson"] 
 ]

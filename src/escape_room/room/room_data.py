@@ -181,6 +181,9 @@ hotel_lobby = {
                 ],        
         "key_shelf": [[(2.5, 1.5, 10.0),"key_shelf1"],
                 ],
+        "key": [{"coord": (0.5,1.25,5.0),"unique_id": "key3",
+                 "check_action_draw": "check_key_shelf_open","allow_transfer": True}
+                ],
         "picture": [{"coord":(2, 1.1, 9),"image": "desk_bell.png", "is_riddle": False,  # (desk bell to call for hotel receptionist)
                      "direction": "right","unique_id": "picture1", "pic_move_coord": (1040,625), "draw_frame": False,
                      "is_clickable": True,"pic_resize": (35,41),

@@ -1,3 +1,5 @@
+from pickle import OBJ
+
 from src.escape_room.gui_utilities import graphics
 from src.escape_room.application import globals
 from src.escape_room.objects import speech_data
@@ -24,6 +26,7 @@ class KeyShelf():
                         10, 11, 12, 13,
                         6, 7, 8, 9]    
         index = self.room_numbers.index(speech_data.guests_room_numbers[3])
+        print(f"guest room number: {speech_data.guests_room_numbers[3]}")
         self.draw_index = draw_indexes[index]
 
         self.key_shelf_coordinates = [
@@ -79,7 +82,7 @@ class KeyShelf():
     def draw(self, canvas):
         # draw outline
         graphics.draw(canvas,self.key_shelf_coordinates,shift_coordinates=self.shift_coordinates)
-        graphics.draw(canvas,[self.key_shelf_coordinates[self.draw_index]],shift_coordinates=self.shift_coordinates,tag="correct_room_number")
+        graphics.draw(canvas,[self.key_shelf_coordinates[self.draw_index]],object=self,shift_coordinates=self.shift_coordinates,tag="correct_room_number")
         
         for row in range(5):
             for col in range(4):
@@ -100,8 +103,8 @@ class KeyShelf():
                 )
 
     def clicked(self, event, tag, object, canvas, world_coordinates):
+        self.room_state.set_state_object("key_shelf", "key_shelf1", "active")
         if self.room_state.get_state_object("key_shelf","key_shelf1") == "active":
-            normal_color = "#A8754D"
             self.key_shelf_coordinates[self.draw_index][0] = "#777877"
             graphics.draw(canvas,[self.key_shelf_coordinates[self.draw_index]],shift_coordinates=self.shift_coordinates)
             
