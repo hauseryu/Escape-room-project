@@ -55,7 +55,10 @@ class RoomState():
 
     # status change: object removed from room
     def move(self,object,unique_id):
-        self.room_state[self.current_room][object].update({unique_id:"moved"})
+        if self.object_is_moved(object,unique_id):
+            self.room_state[self.current_room][object].update({unique_id:"moved_twice"})
+        else:
+            self.room_state[self.current_room][object].update({unique_id:"moved"})
 
     def object_is_removed(self,object,unique_id):
         try:
@@ -67,12 +70,21 @@ class RoomState():
 
     def object_is_moved(self,object,unique_id):
         try:
-            if self.room_state[self.current_room][object][unique_id] == "moved":
+            if self.room_state[self.current_room][object][unique_id] == "moved" or \
+               self.room_state[self.current_room][object][unique_id] == "moved_twice":
                 return True
         except KeyError:
             pass
         return False
-    
+
+    def object_is_moved_twice(self,object,unique_id):
+        try:
+            if self.room_state[self.current_room][object][unique_id] == "moved_twice":
+                return True
+        except KeyError:
+            pass
+        return False
+        
     def set_state_object(self,object,unique_id,state):
         self.room_state[self.current_room][object].update({unique_id:state})
 

@@ -427,7 +427,9 @@ hotel_room_10 = {
                  [(0, 0, 0), "brown", "left", "door1", 
                   True, True, True, "","door1"], # door1: player door, can be opened
                 ],
-        "safe": [[(7.0, 1.3, 2.0),"key1", "picture1", "safe1"] # safe 1, contains key1, unique name is safe1, associated picture is picture 1
+        "key":  [{"coord": (7.2,1.5,2.0),"unique_id": "key3",
+                 "check_action_draw": "check_safe_open","allow_transfer": False}], 
+        "safe": [[(7.0, 1.3, 2.0),"key3", "", "safe1","929193818391"] # safe 1, contains key1, unique name is safe1, no associated picture
                 ],
         "magnet": [{"coord": (-5.2,1.43,4),"unique_id": "magnet1", 
                     "check_action_draw": "check_drawer_open"}, 
@@ -468,9 +470,12 @@ hotel_room_10 = {
                   "draw_frame": False, "show": False, "is_clickable": True, "action_sequence": "open_window_curtains",
                   "clickable_in_dark": True},      
                  {"coord":(-2,0,3),"image": "carpet.png", "is_riddle": False,  
-                  "direction": "front","unique_id": "picture8", "pic_move_coord": (0,0,2), 
+                  "direction": "front","unique_id": "picture8", "pic_move_coord": (680,941), # (0,0,2)
                   "pic_resize": (1650,328), # original size 2484, 495
-                  "draw_frame": False},                                                      
+                  "is_clickable": True, "movement_vector":("x",220), "movement_vector2":("x",420), 
+                  "action_sequence_after_movement": "move_carpet",
+                  "action_sequence_after_movement2": "move_carpet2",
+                  "draw_frame": False},         
                  {"coord":(-2,0,3),"image": "hotel_table.png", "is_riddle": False,  
                   "direction": "front","unique_id": "picture9", "pic_move_coord": (6.6,0.6,3.3), 
                   "pic_resize": (332,274), # original size 897, 742
@@ -502,6 +507,27 @@ hotel_room_10 = {
                  {"coord":(-2,0,3),"image": "unlocking_hints.png", "is_riddle": False,  
                   "direction": "front","unique_id": "picture17", "pic_move_coord": (1180, 500), 
                   "pic_resize": (186,132), # original size 186, 132
+                  "draw_frame": False, "show": False},                                                      
+                 {"coord":(-2,0,3),"image": "number_riddle_flat.png", "is_riddle": False,  
+                  "direction": "front","unique_id": "picture18", "pic_move_coord": (760,1000), 
+                  "pic_resize": (204,77), # original size 1639, 618
+                  "is_clickable": True, "action_sequence": "show_number_riddle",
+                  "draw_frame": False, "show": False},                                                      
+                 {"coord":(-2,0,3),"image": "magnifying_glass_big.png", "is_riddle": False,  
+                  "direction": "front","unique_id": "picture19", "pic_move_coord": (570, 640), 
+                  "pic_resize": (800,880), # original size 1223, 1286
+                  "draw_frame": False, "show": False, "is_clickable": True, "action_sequence": "hide_number_riddle"},                                                      
+                 {"coord":(-2,0,3),"image": "number_riddle.png", "is_riddle": False,  
+                  "direction": "front","unique_id": "picture20", "pic_move_coord": (750,800), 
+                  "pic_resize": (300,200), # original size 1536, 1024
+                  "draw_frame": False, "show": False},                                                      
+                 {"coord":(-2,0,3),"image": "trapdoor.png", "is_riddle": False,  
+                  "direction": "front","unique_id": "picture22", "pic_move_coord": (1020,970), 
+                  "pic_resize": (300,130), # original size 1247, 420
+                  "draw_frame": False, "show": False},                                                      
+                 {"coord":(-2,0,3),"image": "trapdoor_hints.png", "is_riddle": False,  
+                  "direction": "front","unique_id": "picture21", "pic_move_coord": (1020,970), 
+                  "pic_resize": (300,130), # original size 1247, 420
                   "draw_frame": False, "show": False},                                                      
                 ]              
 }

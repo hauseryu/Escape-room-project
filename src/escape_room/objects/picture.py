@@ -56,9 +56,21 @@ class Picture:
         except:
             movement_vector = None            
         try:
+            movement_vector2 = room_data["picture"][index]["movement_vector2"]
+        except:
+            movement_vector2 = None            
+        try:
             trigger_object_draw = room_data["picture"][index]["trigger_object_draw"]
         except:
             trigger_object_draw = None            
+        try:
+            action_sequence_after_movement = room_data["picture"][index]["action_sequence_after_movement"]
+        except:
+            action_sequence_after_movement = None
+        try:
+            action_sequence_after_movement2 = room_data["picture"][index]["action_sequence_after_movement2"]
+        except:
+            action_sequence_after_movement2 = None
         try:
             show = room_data["picture"][index]["show"]
         except:
@@ -83,7 +95,10 @@ class Picture:
         self.check_activation = check_activation
         self.is_clickable = is_clickable
         self.movement_vector = movement_vector
+        self.movement_vector2 = movement_vector2
         self.trigger_object_draw = trigger_object_draw
+        self.action_sequence_after_movement = action_sequence_after_movement
+        self.action_sequence_after_movement2 = action_sequence_after_movement2
         self.action_sequence = action_sequence
         self.show = show
         self.clickable_in_dark = clickable_in_dark
@@ -265,8 +280,14 @@ class Picture:
             ContextManager().get_action_manager().set_param_container("img_coords", (rel_x, rel_y))
             ContextManager().get_action_manager().execute_action_sequence(self.action_sequence)
         elif self.movement_vector!=None:
+            movement_twice = False
             if self.room_state.object_is_moved("picture",self.unique_id): # check if object is already moved
-                return
+                if self.movement_vector2!=None:
+                    if self.room_state.object_is_moved_twice("picture",self.unique_id):
+                        return
+                    movement_twice = True
+                else: # no movement twice defined!
+                    return
             canvas.delete(self.unique_id)
             self.move_picture()
             self.room_state.move("picture",self.unique_id)
@@ -274,6 +295,11 @@ class Picture:
         if self.trigger_object_draw != None:
             (name,unique_id) = self.trigger_object_draw
             ContextManager().get_room().triggerObjectDraw(name,unique_id)
+        if self.action_sequence_after_movement != None:
+            if movement_twice:
+                ContextManager().get_action_manager().execute_action_sequence(self.action_sequence_after_movement2)
+            else:
+                ContextManager().get_action_manager().execute_action_sequence(self.action_sequence_after_movement)
 
     def move_picture(self):
         if self.movement_vector==None:
@@ -290,8 +316,14 @@ class Picture:
             self.shift_coordinates = (a,b,c)                    
         else:
             (a,b)=self.pic_move_coord
-            if self.movement_vector[0]=="x":
-                a+=self.movement_vector[1]
-            elif self.movement_vector[0]=="y":
-                b+=self.movement_vector[1]
+            if self.room_state.object_is_moved("picture",self.unique_id): # if moved already, move twice
+                if self.movement_vector2[0]=="x":
+                    a+=self.movement_vector2[1]
+                elif self.movement_vector2[0]=="y":
+                    b+=self.movement_vector2[1]
+            else:
+                if self.movement_vector[0]=="x":
+                    a+=self.movement_vector[1]
+                elif self.movement_vector[0]=="y":
+                    b+=self.movement_vector[1]
             self.pic_move_coord = (a,b)

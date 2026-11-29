@@ -196,8 +196,11 @@ close_window_curtains = [
     [action.show_picture,"picture13"], # close curtains (show roman blind closed picture)
     [action.darken_room,"gray75"], # darken the room to 50% brightness
     [action.set_dark_mode_picture,"picture12"],
-    [action.set_object_state,"picture","picture7","closed"] # set the window curtains to closed
+    [action.set_object_state,"picture","picture7","closed"], # set the window curtains to closed
+    [action.stop_sequence_conditionally,action.check_object_state,"picture","picture8","moved_twice"],
+    [action.show_picture,"picture21"], # show trapdoor hints
 ]
+
 
 open_window_curtains = [
     [action.play_sound,"curtain_closing.wav"],
@@ -205,17 +208,48 @@ open_window_curtains = [
     [action.hide_picture,"picture12"], # close curtains (show roman blind closed picture)
     [action.hide_picture,"picture13"], # close curtains (show roman blind closed picture)
     [action.lighten_room], # lighten the room
-    [action.set_object_state,"picture","picture7","open"] # set the window curtains to closed
+    [action.set_object_state,"picture","picture7","open"], # set the window curtains to closed
+    [action.stop_sequence_conditionally,action.check_object_state,"picture","picture8","moved_twice"],
+    [action.hide_picture,"picture21"], # show trapdoor hints
 ]
 
 show_picture_hints = [
-    [action.show_picture,"picture16"], # show picture with hints    
+    [action.stop_sequence_conditionally,action.check_is_selected_inventory,"magnifier","magnifier1"], # check if magnifier is selected in inventory
+    [action.show_picture,"picture16"], # show magnifying glass big  
     [action.show_picture,"picture17"], # show picture with hints    
 ]
 
 hide_picture_hints = [
-    [action.hide_picture,"picture16"], # hide picture with hints    
+    [action.hide_picture,"picture16"], # hide magnifying glass
     [action.hide_picture,"picture17"], # hide picture with hints    
+]
+
+move_carpet = [
+    [action.play_sound,"slush.wav"],
+    [action.time_elapse,1],
+    [action.show_picture,"picture18"], # show riddle picture 
+    [action.show_picture,"picture9"], # show table  
+    [action.show_picture,"picture11"], # show chair
+]
+
+move_carpet2 = [
+    [action.play_sound,"slush.wav"],
+    [action.time_elapse,1],
+    [action.show_picture,"picture9"], # show table  
+    [action.show_picture,"picture11"], # show chair
+    [action.stop_sequence_conditionally,action.check_object_state,"picture","picture7","closed"],
+    [action.show_picture,"picture21"], # show trapdoor hints
+]
+
+show_number_riddle = [
+    [action.stop_sequence_conditionally,action.check_is_selected_inventory,"magnifier","magnifier1"], # check if magnifier is selected in inventory
+    [action.show_picture,"picture19"], # show magnifying glass big  
+    [action.show_picture,"picture20"], # show riddle    
+]
+
+hide_number_riddle = [
+    [action.hide_picture,"picture19"], # hide magnifying glass   
+    [action.hide_picture,"picture20"], # hide riddle
 ]
 
 game_over = [
