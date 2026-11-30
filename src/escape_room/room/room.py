@@ -117,12 +117,13 @@ class Room(tkinter.Frame):
         self.key_shelf = []
         self.lift_door = []
         self.lift = []
+        ContextManager().set_clock(self.clock)
 
         for door in self.door:
             door.is_open = False        
 
     # initialize room with all relevant settings
-    def init_room(self,game_client,room_data = room_data.start_room,next_room=False): # start_room
+    def init_room(self,game_client,room_data = room_data.hotel_room_10,next_room=False): # start_room
         if not next_room:
             self.player_name = None
             self.player_icon_number = None
@@ -428,6 +429,8 @@ class Room(tkinter.Frame):
             diamond.object_owner = self.player_name
         for coin in self.coin:
             coin.object_owner = self.player_name
+        for magnet in self.magnet:
+            magnet.object_owner = self.player_name
 
     # draw the room using world coordinates
     def draw_room(self):

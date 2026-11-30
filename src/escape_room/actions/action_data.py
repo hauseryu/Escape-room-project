@@ -170,10 +170,11 @@ lift_boy_appears = [
 
 open_bedside_table_drawer = [
     [action.play_sound,"open_rusty_drawer.wav"],
+    [action.set_object_state,"picture","picture2","OPEN"], # set the drawer to open
     [action.time_elapse,1], 
     [action.show_picture,"picture2"],
     [action.show_picture,"picture6"],
-    [action.set_object_state,"picture","picture2","OPEN"] # set the drawer to open
+    [action.show_inventory,"magnet","magnet1"],    
 ]
 
 unlock_picture = [
@@ -193,7 +194,8 @@ close_window_curtains = [
     [action.play_sound,"curtain_closing.wav"],
     [action.time_elapse,1], 
     [action.show_picture,"picture12"], # close curtains (show roman blind closed picture)
-    [action.show_picture,"picture13"], # close curtains (show roman blind closed picture)
+    [action.skip_actions_if_true,1,action.check_object_state,"picture","picture13",{0:"opened",1:"opened",2:"opened",3:"opened",4:"opened"}],  
+    [action.show_picture,"picture13"], # show hints for painting
     [action.darken_room,"gray75"], # darken the room to 50% brightness
     [action.set_dark_mode_picture,"picture12"],
     [action.set_object_state,"picture","picture7","closed"], # set the window curtains to closed

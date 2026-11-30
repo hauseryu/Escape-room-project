@@ -457,8 +457,8 @@ hotel_room_10 = {
                   "pic_resize": (84,130), # original size 591, 912
                   "draw_frame": False},                                                      
                  {"coord":(0,2,4),"image": "hotel_bed.png", "is_riddle": False,  
-                  "direction": "front","unique_id": "picture6", "pic_move_coord": (0,2,4), 
-                  "pic_resize": (512,341), # original size 1536, 1024
+                  "direction": "front","unique_id": "picture6", "pic_move_coord": (0.5,1.5,4), 
+                  "pic_resize": (384,256), # original size 1536, 1024
                   "draw_frame": False},                                                      
                  {"coord":(0,2,4),"image": "window_with_curtains.png", "is_riddle": False,  
                   "direction": "front","unique_id": "picture7", "pic_move_coord": (5,3,2), 

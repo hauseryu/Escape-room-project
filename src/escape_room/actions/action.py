@@ -87,6 +87,16 @@ def hide_picture(action_mgr,unique_id):
             break
     action_mgr.execute_next_action()
 
+def show_inventory(action_mgr,name,unique_id):
+    print(f"[DEBUG] Show inventory: {unique_id}")
+    room = ContextManager().get_room()
+    obj_list = room.getObjectList(name)
+    for obj in obj_list:
+        if obj.unique_id == unique_id:
+            obj.draw(ContextManager().get_canvas())
+            break
+    action_mgr.execute_next_action()
+
 def set_dark_mode_picture(action_mgr,unique_id):
     print(f"[DEBUG] Set dark mode picture: {unique_id}")
     room = ContextManager().get_room()
@@ -272,6 +282,12 @@ def stop_sequence_conditionally(action_mgr,*condition): # this stops the whole a
 def skip_actions_if_false(action_mgr,number=1,*condition):
     result = condition[0](action_mgr,*condition[1:])
     if not result:
+        action_mgr.skip_actions(number)
+    action_mgr.execute_next_action()
+
+def skip_actions_if_true(action_mgr,number=1,*condition):
+    result = condition[0](action_mgr,*condition[1:])
+    if result:
         action_mgr.skip_actions(number)
     action_mgr.execute_next_action()
 
