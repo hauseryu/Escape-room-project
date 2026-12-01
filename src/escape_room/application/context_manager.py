@@ -141,6 +141,12 @@ class ContextManager():
     def get_chatbot_callback(self):
         return self.chatbot_callback
 
+    def set_next_room_callback(self,callback):
+        self.next_room_callback = callback
+
+    def get_next_room_callback(self):
+        return self.next_room_callback
+
     def set_check_string(self,check_string):
         self.check_string = check_string
 

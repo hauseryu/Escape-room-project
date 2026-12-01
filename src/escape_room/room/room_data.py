@@ -226,7 +226,7 @@ hotel_floor1 = {
         "room": (0,0,0), #front: corner left bottom (x/y/z coordinates)
         "door": [
                  [(2, 0, 2.2), "brown", "left", "door1", 
-                  True, True, False, "","door1"], # door1: player door, can be opened
+                  True, True, True, "hotel_room_10","door1"], # door1: player door, can be opened
                  [(3.8, 0, 4), "brown", "front", "door2", True, True, False, "","door2"],
                  [(6.3, 0, 2), "brown", "front", "door3", True, True, False, "","door3"],
                  [(8, 0, 1.5), "brown", "right", "door4", True, True, False, "","door4"],
@@ -416,8 +416,128 @@ hotel_floor5 = {
                   "direction": "front","unique_id": "picture1", "pic_move_coord": (0.3,2.4,2), 
                   "pic_resize": (229,223), # original size
                   "draw_frame": False},                                                      
-
                 ]             
+}
+
+hotel_room_10 = {  
+        "room_name": "hotel_room_10",
+        "room_coordinates": "hotel_room",
+        "room": (0,0,0), #front: corner left bottom (x/y/z coordinates)
+        "door": [
+                 [(0, 0, 0), "brown", "left", "door1", 
+                  True, True, True, "","door1"], # door1: player door, can be opened
+                ],
+        "key":  [{"coord": (7.2,1.5,2.0),"unique_id": "key3",
+                 "check_action_draw": "check_safe_open","allow_transfer": False}], 
+        "safe": [[(7.0, 1.3, 2.0),"key3", "", "safe1","929193818391"] # safe 1, contains key1, unique name is safe1, no associated picture
+                ],
+        "magnet": [{"coord": (-5.2,1.43,4),"unique_id": "magnet1", 
+                    "check_action_draw": "check_drawer_open"}, 
+                  ],                
+        "picture": [
+                 {"coord":(0,2,4),"image": "bedside_table.png", "is_riddle": False,  
+                  "direction": "front","unique_id": "picture1", "pic_move_coord": (-0.3,0.7,4), 
+                  "pic_resize": (113,118), # original size 793, 826
+                  "draw_frame": False, "action_sequence": "open_bedside_table_drawer", "is_clickable": True,
+                  "trigger_object_draw": ("magnet","magnet1")},                                                      
+                 {"coord":(0,2,4),"image": "bedside_table_drawer_open.png", "is_riddle": False,  
+                  "direction": "front","unique_id": "picture2", "pic_move_coord": (-0.3,0.7,4), 
+                  "pic_resize": (113,118), # original size 793, 826
+                  "draw_frame": False, "show": False},
+                 {"coord":(0,2,4),"image": "bedside_lamp.png", "is_riddle": False,  
+                  "direction": "front","unique_id": "picture3", "pic_move_coord": (-0.3,1.7,4), 
+                  "pic_resize": (84,130), # original size 591, 912
+                  "draw_frame": False},                                                      
+                 {"coord":(4,2,4),"image": "bedside_table.png", "is_riddle": False,  
+                  "direction": "front","unique_id": "picture4", "pic_move_coord": (4.3,0.7,4), 
+                  "pic_resize": (113,118), # original size 793, 826
+                  "draw_frame": False},                                                      
+                 {"coord":(0,2,4),"image": "bedside_lamp.png", "is_riddle": False,  
+                  "direction": "front","unique_id": "picture5", "pic_move_coord": (4.3,1.7,4), 
+                  "pic_resize": (84,130), # original size 591, 912
+                  "draw_frame": False},                                                      
+                 {"coord":(0,2,4),"image": "hotel_bed.png", "is_riddle": False,  
+                  "direction": "front","unique_id": "picture6", "pic_move_coord": (0.5,1.5,4), 
+                  "pic_resize": (384,256), # original size 1536, 1024
+                  "draw_frame": False},                                                      
+                 {"coord":(0,2,4),"image": "window_with_curtains.png", "is_riddle": False,  
+                  "direction": "front","unique_id": "picture7", "pic_move_coord": (5,3,2), 
+                  "pic_resize": (341,512), # original size 1024, 1536
+                  "draw_frame": False, "is_clickable": True, "action_sequence": "close_window_curtains"},      
+                 {"coord":(0,2,4),"image": "roman_blind_closed.png", "is_riddle": False,  
+                  "direction": "front","unique_id": "picture12", "pic_move_coord": (1597,483), 
+                  "pic_resize": (109,294), # original size 1024, 1536
+                  "draw_frame": False, "show": False, "is_clickable": True, "action_sequence": "open_window_curtains",
+                  "clickable_in_dark": True},      
+                 {"coord":(-2,0,3),"image": "carpet.png", "is_riddle": False,  
+                  "direction": "front","unique_id": "picture8", "pic_move_coord": (680,941), # (0,0,2)
+                  "pic_resize": (1650,328), # original size 2484, 495
+                  "is_clickable": True, "movement_vector":("x",220), "movement_vector2":("x",420), 
+                  "action_sequence_after_movement": "move_carpet",
+                  "action_sequence_after_movement2": "move_carpet2",
+                  "draw_frame": False},         
+                 {"coord":(-2,0,3),"image": "hotel_table.png", "is_riddle": False,  
+                  "direction": "front","unique_id": "picture9", "pic_move_coord": (6.6,0.6,3.3), 
+                  "pic_resize": (332,274), # original size 897, 742
+                  "draw_frame": False},                                                      
+                 {"coord":(-2,0,3),"image": "painting_flower_fruits.png", "is_riddle": False,  
+                  "direction": "front","unique_id": "picture10", "pic_move_coord": (6.92, 1.7, 2.0), 
+                  "pic_resize": (163,139), # original size 245, 209
+                  "draw_frame": False, "is_clickable": True, "action_sequence": "unlock_picture"},                                                      
+                 {"coord":(-2,0,3),"image": "painting_flower_fruits_hints.png", "is_riddle": False,  
+                  "direction": "front","unique_id": "picture13", "pic_move_coord": (6.92, 1.7, 2.0), 
+                  "pic_resize": (163,139), # original size 245, 209
+                  "draw_frame": False, "show": False},                                                      
+                 {"coord":(-2,0,3),"image": "painting_flower_fruits_open.png", "is_riddle": False,  
+                  "direction": "front","unique_id": "picture14", "pic_move_coord": (1750, 550), 
+                  "pic_resize": (54,239), # original size 54, 239
+                  "draw_frame": False, "show": False},                                                      
+                 {"coord":(-2,0,3),"image": "hotel_chair.png", "is_riddle": False,  
+                  "direction": "front","unique_id": "picture11", "pic_move_coord": (9.7,1,3.8), 
+                  "pic_resize": (237,395), # original size 594, 988
+                  "draw_frame": False},                                                      
+                 {"coord":(-2,0,3),"image": "unlocking_hints.png", "is_riddle": False,  
+                  "direction": "front","unique_id": "picture15", "pic_move_coord": (1240, 550), 
+                  "pic_resize": (50,35), # original size 186, 132
+                  "draw_frame": False, "is_clickable": True, "action_sequence": "show_picture_hints"},                                                      
+                 {"coord":(-2,0,3),"image": "magnifying_glass_big.png", "is_riddle": False,  
+                  "direction": "front","unique_id": "picture16", "pic_move_coord": (1070, 430), 
+                  "pic_resize": (500,550), # original size 1223, 1286
+                  "draw_frame": False, "show": False, "is_clickable": True, "action_sequence": "hide_picture_hints"},                                                      
+                 {"coord":(-2,0,3),"image": "unlocking_hints.png", "is_riddle": False,  
+                  "direction": "front","unique_id": "picture17", "pic_move_coord": (1180, 500), 
+                  "pic_resize": (186,132), # original size 186, 132
+                  "draw_frame": False, "show": False},                                                      
+                 {"coord":(-2,0,3),"image": "number_riddle_flat.png", "is_riddle": False,  
+                  "direction": "front","unique_id": "picture18", "pic_move_coord": (760,1000), 
+                  "pic_resize": (204,77), # original size 1639, 618
+                  "is_clickable": True, "action_sequence": "show_number_riddle",
+                  "draw_frame": False, "show": False},                                                      
+                 {"coord":(-2,0,3),"image": "magnifying_glass_big.png", "is_riddle": False,  
+                  "direction": "front","unique_id": "picture19", "pic_move_coord": (570, 640), 
+                  "pic_resize": (800,880), # original size 1223, 1286
+                  "draw_frame": False, "show": False, "is_clickable": True, "action_sequence": "hide_number_riddle"},                                                      
+                 {"coord":(-2,0,3),"image": "number_riddle.png", "is_riddle": False,  
+                  "direction": "front","unique_id": "picture20", "pic_move_coord": (750,800), 
+                  "pic_resize": (300,200), # original size 1536, 1024
+                  "draw_frame": False, "show": False},                                                      
+                 {"coord":(-2,0,3),"image": "trapdoor.png", "is_riddle": False,  
+                  "direction": "front","unique_id": "picture22", "pic_move_coord": (1020,970), 
+                  "pic_resize": (300,130), # original size 1247, 420
+                  "draw_frame": False, "show": False, "is_clickable": True, "action_sequence": "next_room_secret_room"},
+                 {"coord":(-2,0,3),"image": "trapdoor_hints.png", "is_riddle": False,  
+                  "direction": "front","unique_id": "picture21", "pic_move_coord": (1020,970), 
+                  "pic_resize": (300,130), # original size 1247, 420
+                  "draw_frame": False, "show": False},                                                      
+                 {"coord":(-2,0,3),"image": "trapdoor_outline.png", "is_riddle": False,  
+                  "direction": "front","unique_id": "picture23", "pic_move_coord": (1020,970), 
+                  "pic_resize": (300,130), # original size 1247, 420
+                  "draw_frame": False, "show": False, "is_clickable": True, "action_sequence": "unlock_trapdoor"},                                                      
+                 {"coord":(-2,0,3),"image": "trapdoor_open.png", "is_riddle": False,  
+                  "direction": "front","unique_id": "picture24", "pic_move_coord": (960,870), 
+                  "pic_resize": (400,300), # original size 1913, 1008
+                  "draw_frame": False, "show": False},                                                      
+                ]              
 }
 
 all_rooms = {
@@ -433,5 +553,6 @@ all_rooms = {
         "hotel_floor2": hotel_floor2,
         "hotel_floor3": hotel_floor3,
         "hotel_floor4": hotel_floor4,
-        "hotel_floor5": hotel_floor5
+        "hotel_floor5": hotel_floor5,
+        "hotel_room_10": hotel_room_10
 }

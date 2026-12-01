@@ -64,6 +64,49 @@ def figure_appears(action_mgr,figure,image_name,x_xoord,y_coord,width,height,
     figure.draw_image(ContextManager().get_canvas())
     action_mgr.execute_next_action()
 
+def show_picture(action_mgr,unique_id):
+    print(f"[DEBUG] Show picture: {unique_id}")
+    room = ContextManager().get_room()
+    pictures = room.getObjectList("picture")
+    for picture in pictures:
+        if picture.unique_id == unique_id:
+            picture.show = True
+            picture.draw(ContextManager().get_canvas(),"picture")
+            break
+    action_mgr.execute_next_action()
+
+def hide_picture(action_mgr,unique_id):
+    print(f"[DEBUG] Hide picture: {unique_id}")
+    room = ContextManager().get_room()
+    pictures = room.getObjectList("picture")
+    for picture in pictures:
+        if picture.unique_id == unique_id:
+            picture.show = False
+            canvas = ContextManager().get_canvas()
+            canvas.delete(picture.unique_id)
+            break
+    action_mgr.execute_next_action()
+
+def show_inventory(action_mgr,name,unique_id):
+    print(f"[DEBUG] Show inventory: {unique_id}")
+    room = ContextManager().get_room()
+    obj_list = room.getObjectList(name)
+    for obj in obj_list:
+        if obj.unique_id == unique_id:
+            obj.draw(ContextManager().get_canvas())
+            break
+    action_mgr.execute_next_action()
+
+def set_dark_mode_picture(action_mgr,unique_id):
+    print(f"[DEBUG] Set dark mode picture: {unique_id}")
+    room = ContextManager().get_room()
+    pictures = room.getObjectList("picture")
+    for picture in pictures:
+        if picture.unique_id == unique_id:
+            picture.set_dark_mode(True)
+            break
+    action_mgr.execute_next_action()
+
 def figure_disappears(action_mgr,figure):
     print(f"[DEBUG] Person disappears: {figure}")
     obj = ContextManager().get_room().get_figure(figure)
@@ -206,6 +249,31 @@ def set_object_state(action_mgr,object,unique_id,value):
     room_state.set_state_object(object,unique_id,value)
     action_mgr.execute_next_action()
 
+def set_object_state_complex(action_mgr,object,unique_id,value,value2,object2,unique_id2,check_sequence,activation_areas):
+    room_state = ContextManager().get_room_state()
+    room_state.set_state_object(object, unique_id, value2)
+    current_state2 = room_state.get_state_object(object2,unique_id2)
+    if current_state2 == None:
+        current_state2 = {}
+    event_data = parameter_container.get("event_data")
+    img_coords = parameter_container.get("img_coords")
+    if event_data != None and img_coords != None:
+        click_x = img_coords[0]
+        click_y = img_coords[1]
+        for index, area in enumerate(activation_areas):
+            if current_state2.get(index) == value:
+                continue
+            x1, y1, x2, y2 = area
+            if x1 <= click_x <= x2 and y1 <= click_y <= y2:
+                room_state.set_state_object(object, unique_id, value)
+                current_state2[index] = value
+                room_state.set_state_object(object2, unique_id2, current_state2)
+                break
+            else:
+                if check_sequence:
+                    break # if the click is not in any activation area, we do not change the state
+    action_mgr.execute_next_action()
+
 def stop_sequence_conditionally(action_mgr,*condition): # this stops the whole action sequence if the condition doesn't hold
     result = condition[0](action_mgr,*condition[1:])
     if result:
@@ -216,6 +284,37 @@ def skip_actions_if_false(action_mgr,number=1,*condition):
     if not result:
         action_mgr.skip_actions(number)
     action_mgr.execute_next_action()
+
+def skip_actions_if_true(action_mgr,number=1,*condition):
+    result = condition[0](action_mgr,*condition[1:])
+    if result:
+        action_mgr.skip_actions(number)
+    action_mgr.execute_next_action()
+
+def darken_room(action_mgr,brightness="gray50"):
+    canvas = ContextManager().get_canvas()
+    w = canvas.winfo_width()
+    h = canvas.winfo_height()
+    canvas.create_rectangle(
+        0,
+        0,
+        w,
+        h,
+        fill="black",
+        stipple=brightness,
+        tags="bubble"
+    )
+    action_mgr.execute_next_action()
+
+def lighten_room(action_mgr):
+    canvas = ContextManager().get_canvas()
+    canvas.delete("bubble")
+    action_mgr.execute_next_action()
+
+def goto_next_room(action_mgr,next_room):
+    next_room_callback = ContextManager().get_next_room_callback()
+    if next_room_callback != None:
+        next_room_callback(next_room,True) # execute room switch            
 
 # helper functions
 action_data_dictionary = None
@@ -368,3 +467,6 @@ class ActionManager():
     def skip_actions(self,number):
         for counter in range(number):
             self.action_sequence.pop(0)
+
+    def set_param_container(self,key,value):
+        parameter_container[key] = value
