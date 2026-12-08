@@ -10,6 +10,10 @@ class Safe():
         safe_created = False
         included_key_id = room_data["safe"][index][1]       
         associated_picture = room_data["safe"][index][2] 
+        try:
+            fixed_password = room_data["safe"][index][4]
+        except IndexError:
+            fixed_password = None
         key_found=False
         # is some key included?
         if(included_key_id!=""):
@@ -30,6 +34,7 @@ class Safe():
         self.shift_coordinates = shift_coordinates
         self.password = "" # correct password, set using set_password method
         self.input_password = ""
+        self.fixed_password = fixed_password # fixed password, if set in room data
         self.key = key  # key object that can be placed inside the safe
         self.room_state = room_state
         self.unique_id = unique_id
@@ -139,6 +144,23 @@ class Safe():
     def close_safe_input(self, event, canvas):
         canvas.delete("safe_input")
 
+    def decode(self, encoded_password):
+        # Decode the encoded password string into a list of characters
+        current_number = 1
+        toggle=True
+        for x in self.fixed_password:
+            digit = int(x)
+            if toggle:
+                current_number += digit
+            else:
+                current_number -= digit
+            toggle = not toggle
+            current_number %= 1000 
+        decoded_password = [str(current_number // 100), 
+                            str((current_number % 100) // 10), 
+                            str(current_number % 10)]
+        return decoded_password
+    
     def draw(self,canvas):
         # determine associated picture
         picture=None
@@ -147,7 +169,10 @@ class Safe():
                 break
         if self.state == 0:
             if picture==None or picture.correct_answers==[]:
-                self.set_password(['-1','-1','-1']) # default password, safe cannot be opened
+                if self.fixed_password is not None:
+                    self.set_password(self.decode(self.fixed_password))
+                else:
+                    self.set_password(['-1','-1','-1']) # default password, safe cannot be opened
             else:
                 self.set_password(picture.correct_answers)
             graphics.draw(canvas, self.safe_coordinates, tag = "safe", object = self, shift_coordinates=self.shift_coordinates)    

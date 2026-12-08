@@ -1,4 +1,4 @@
-from PIL import Image, ImageTk
+from PIL import Image, ImageTk, ImageEnhance
 from chatbot.riddle_generator import generate_riddle
 from src.escape_room.gui_utilities.speech_bubble import SpeechBubble
 from src.escape_room.gui_utilities import graphics
@@ -8,7 +8,7 @@ class Picture:
     """A picture frame on the back wall (``z = 4``).
     """
 
-    def __init__(self, room_data,index,image_path,room_state):
+    def __init__(self, room_data,index,image_path,room_state,next_room_callback = None):
 
         # evaluate room data
         try:
@@ -56,9 +56,31 @@ class Picture:
         except:
             movement_vector = None            
         try:
+            movement_vector2 = room_data["picture"][index]["movement_vector2"]
+        except:
+            movement_vector2 = None            
+        try:
             trigger_object_draw = room_data["picture"][index]["trigger_object_draw"]
         except:
             trigger_object_draw = None            
+        try:
+            action_sequence_after_movement = room_data["picture"][index]["action_sequence_after_movement"]
+        except:
+            action_sequence_after_movement = None
+        try:
+            action_sequence_after_movement2 = room_data["picture"][index]["action_sequence_after_movement2"]
+        except:
+            action_sequence_after_movement2 = None
+        try:
+            show = room_data["picture"][index]["show"]
+        except:
+            show = True            
+        try:
+            clickable_in_dark = room_data["picture"][index]["clickable_in_dark"]
+        except:
+            clickable_in_dark = False
+        if next_room_callback != None:
+            ContextManager().set_next_room_callback(next_room_callback)
         shift_coordinates = (x-5.05,y-2.35,z-4.0)            
 
         # set attributes
@@ -75,9 +97,13 @@ class Picture:
         self.check_activation = check_activation
         self.is_clickable = is_clickable
         self.movement_vector = movement_vector
+        self.movement_vector2 = movement_vector2
         self.trigger_object_draw = trigger_object_draw
+        self.action_sequence_after_movement = action_sequence_after_movement
+        self.action_sequence_after_movement2 = action_sequence_after_movement2
         self.action_sequence = action_sequence
-
+        self.show = show
+        self.clickable_in_dark = clickable_in_dark
         if self.draw_frame:
             if self.direction == "front":
                 self.coordinates_frame = [
@@ -169,6 +195,9 @@ class Picture:
                     break
 
     def draw(self, canvas, tag):
+        # check if picture is to be drawn
+        if not self.show:
+            return
         # determine pic movement coordinates, either 2d or 3d coordinates
         # get move coordinates, either 2d or 3d coordinates
         if len(self.pic_move_coord) == 2:
@@ -192,15 +221,21 @@ class Picture:
         
         image = Image.open(self.image_location)        
 
-        if self.pic_resize == None:
-            self.foto_image = ImageTk.PhotoImage(image, master=canvas)
-        else:
-            (image_width,image_height) = self.pic_resize
-            resized_image = image.resize((image_width, image_height), Image.Resampling.LANCZOS)
-            
-            # 2. Das skalierte Bild an ImageTk übergeben
-            self.foto_image = ImageTk.PhotoImage(resized_image, master=canvas)
-        
+        if self.pic_resize is not None:
+            image_width, image_height = self.pic_resize
+            image = image.resize((image_width, image_height), Image.Resampling.LANCZOS)
+
+        # create normal picture (light is on)
+        self.foto_image = ImageTk.PhotoImage(image, master=canvas)
+
+        # create dark picture (light is off, corresponds to stipple="gray50" in tkinter)
+        if self.clickable_in_dark:
+            r, g, b, alpha = image.convert("RGBA").split()
+            rgb_dark = ImageEnhance.Brightness(Image.merge("RGB", (r, g, b))).enhance(0.25)
+            r_d, g_d, b_d = rgb_dark.split()
+            dark_image = Image.merge("RGBA", (r_d, g_d, b_d, alpha))
+            self.foto_image_dark = ImageTk.PhotoImage(dark_image, master=canvas)
+
         # position image on canvas 
         if self.is_riddle:
             self.image_id = canvas.create_image(x1, y1, anchor="nw", tags=self.unique_id, image=self.foto_image)
@@ -214,6 +249,14 @@ class Picture:
                 "<Button-1>", 
                 lambda event: self.on_key_click(event)
             )            
+
+    def set_dark_mode(self, is_dark):
+        canvas = ContextManager().get_canvas()
+        if is_dark:
+            canvas.itemconfigure(self.image_id, image=self.foto_image_dark)
+            canvas.tag_raise(self.image_id)  # put in front of the "bubble" rectangle
+        else:
+            canvas.itemconfigure(self.image_id, image=self.foto_image)
 
     def on_key_click(self, event):
         print("[DEBUG] Picture clicked!")
@@ -232,17 +275,33 @@ class Picture:
             self.speech_bubble.show_bubble(canvas)        
         elif self.action_sequence!=None:
             print("[DEBUG] execute action sequence of picture!")
+            ContextManager().get_action_manager().set_param_container("event_data",event)
+            img_x, img_y = canvas.coords(self.image_id)
+            rel_x = event.x - img_x
+            rel_y = event.y - img_y            
+            ContextManager().get_action_manager().set_param_container("img_coords", (rel_x, rel_y))
             ContextManager().get_action_manager().execute_action_sequence(self.action_sequence)
         elif self.movement_vector!=None:
+            movement_twice = False
             if self.room_state.object_is_moved("picture",self.unique_id): # check if object is already moved
-                return
+                if self.movement_vector2!=None:
+                    if self.room_state.object_is_moved_twice("picture",self.unique_id):
+                        return
+                    movement_twice = True
+                else: # no movement twice defined!
+                    return
             canvas.delete(self.unique_id)
             self.move_picture()
             self.room_state.move("picture",self.unique_id)
             self.draw(canvas,self.unique_id)
-            if self.trigger_object_draw != None:
-                (name,unique_id) = self.trigger_object_draw
-                ContextManager().get_room().triggerObjectDraw(name,unique_id)
+        if self.trigger_object_draw != None:
+            (name,unique_id) = self.trigger_object_draw
+            ContextManager().get_room().triggerObjectDraw(name,unique_id)
+        if self.action_sequence_after_movement != None:
+            if movement_twice:
+                ContextManager().get_action_manager().execute_action_sequence(self.action_sequence_after_movement2)
+            else:
+                ContextManager().get_action_manager().execute_action_sequence(self.action_sequence_after_movement)
 
     def move_picture(self):
         if self.movement_vector==None:
@@ -259,8 +318,14 @@ class Picture:
             self.shift_coordinates = (a,b,c)                    
         else:
             (a,b)=self.pic_move_coord
-            if self.movement_vector[0]=="x":
-                a+=self.movement_vector[1]
-            elif self.movement_vector[0]=="y":
-                b+=self.movement_vector[1]
+            if self.room_state.object_is_moved("picture",self.unique_id): # if moved already, move twice
+                if self.movement_vector2[0]=="x":
+                    a+=self.movement_vector2[1]
+                elif self.movement_vector2[0]=="y":
+                    b+=self.movement_vector2[1]
+            else:
+                if self.movement_vector[0]=="x":
+                    a+=self.movement_vector[1]
+                elif self.movement_vector[0]=="y":
+                    b+=self.movement_vector[1]
             self.pic_move_coord = (a,b)
