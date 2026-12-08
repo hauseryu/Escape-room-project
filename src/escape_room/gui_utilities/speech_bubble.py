@@ -305,10 +305,19 @@ class SpeechBubble:
         self.close_bubble(canvas)
         self.draw_bubble(canvas)
 
-    def add_word_to_text_area(self,word):
+    def add_word_to_text_area(self,word):        
         if ContextManager().get_check_string() != None:
-            if ContextManager().get_check_string() == word:
-                ContextManager().get_room_state().set_state_object("key_shelf", "key_shelf1", "active")
+            if not hasattr(SpeechBubble.add_word_to_text_area, 'previous_word'):
+                SpeechBubble.add_word_to_text_area.previous_word = ""
+            if any(c.isdigit() for c in word): # check if the word contains any digits
+                digit = ''.join(filter(str.isdigit, word)) # extract digit from word              
+                if len(SpeechBubble.add_word_to_text_area.previous_word) > 0:
+                    number_string = SpeechBubble.add_word_to_text_area.previous_word + digit
+                    SpeechBubble.add_word_to_text_area.previous_word = ""
+                    if str(ContextManager().get_check_string()) == number_string:
+                        ContextManager().get_room_state().set_state_object("key_shelf", "key_shelf1", "active")
+                else:
+                    SpeechBubble.add_word_to_text_area.previous_word = digit                
         canvas = ContextManager().get_canvas()
         canvas.insert(self.text_area, "end", word)
         canvas.yview_moveto(1.0)

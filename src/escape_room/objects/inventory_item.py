@@ -32,6 +32,7 @@ class InventoryItem:
             "book": ("book.png", (x-6.5, y-0.78, z-3.0),(50, 75))
         }
         image = map_name_to_attributes[name][0]
+        change_size = None
 
         # evaluate room data, if given
         if room_data != None and index != None:
@@ -79,6 +80,10 @@ class InventoryItem:
                 self.allow_transfer = room_data[name][index]["allow_transfer"] # get action that checks preconditions for drawing
             except:
                 self.allow_transfer = False
+            try:
+                change_size = room_data[name][index]["change_size"] # get action that checks preconditions for drawing
+            except:
+                change_size =  None
 
         else: # in case magnifier is not created from room data
             self.object_owner = object_owner
@@ -95,6 +100,7 @@ class InventoryItem:
         self.room_placement = room_placement
         self.room_state = room_state
         self.resize_room_tuple = resize_room if resize_room else None
+        self.resize_room_tuple = change_size if change_size else self.resize_room_tuple
         self.resize_inventory_tuple = resize_inventory if resize_inventory else None
         if resize_inventory_flag:
             self.resize_inventory_tuple = map_name_to_attributes[name][2]
@@ -128,7 +134,7 @@ class InventoryItem:
         return cls(name, room_data, index, inventory, room_state, unique_id, 
                     shift_coordinates, room_placement, sound, resize_room, resize_inventory)
 
-    def draw(self, canvas):
+    def draw(self, canvas, position=None):
 
         # part 1: check preconditions (in some cases inventory item may be hidden)
         # check draw action
@@ -152,6 +158,9 @@ class InventoryItem:
                 img = ImageOps.contain(img, self.resize_inventory_tuple)
             self.img = ImageTk.PhotoImage(img, master=canvas)
         elif self.room_placement == True:
+            if position != None:
+                x, y, z = position
+                self.shift_coordinates = (x-6.5,y-0.78,z-3.0)
             (x1, y1) = graphics.compute_2d_coordinates(
                 6.5,
                 0.78,

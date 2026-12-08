@@ -1,8 +1,7 @@
-from pickle import OBJ
-
 from src.escape_room.gui_utilities import graphics
 from src.escape_room.application import globals
 from src.escape_room.objects import speech_data
+from src.escape_room.application.context_manager import ContextManager
 import random
 
 class KeyShelf():
@@ -11,6 +10,18 @@ class KeyShelf():
         # evaluate room data
         (x,y,z) = room_data["key_shelf"][index][0] # get key shelf coordinates (first element in list)
         self.unique_id = room_data["key_shelf"][index][1]
+        included_key_id = room_data["key_shelf"][index][2]    
+        # is some key included?
+        if(included_key_id!=""):
+            # try to find the key object via the ID
+            for key in ContextManager().get_room().key:
+                if key.unique_id == included_key_id:
+                    key_found=True
+                    break
+        if not key_found:
+            key=None   
+
+        self.key = key
         self.index = index
         self.room_data = room_data
         self.shift_coordinates = (x-2.5,y-1.5,z-10)
@@ -25,8 +36,9 @@ class KeyShelf():
                         14, 15, 16, 17,
                         10, 11, 12, 13,
                         6, 7, 8, 9]    
-        index = self.room_numbers.index(speech_data.guests_room_numbers[3])
-        print(f"guest room number: {speech_data.guests_room_numbers[3]}")
+        self.correct_room_number = speech_data.guests_room_numbers[3]
+        index = self.room_numbers.index(self.correct_room_number)
+        print(f"guest room number: {self.correct_room_number}")
         self.draw_index = draw_indexes[index]
 
         self.key_shelf_coordinates = [
@@ -94,17 +106,32 @@ class KeyShelf():
 
                 screen_x, screen_y = graphics.compute_2d_coordinates(x, y, z, globals.canvas_width, globals.canvas_height, self.shift_coordinates)
 
-                canvas.create_text(
+                if number == self.correct_room_number:
+                    canvas.create_text(
                     screen_x,
                     screen_y,
                     text=str(number),
                     fill="#F5D7A1",
-                    font=("Arial", 10, "bold")
+                    font=("Arial", 10, "bold"),
+                    tags="correct_room_number"
                 )
+                else:   
+                    canvas.create_text(
+                        screen_x,
+                        screen_y,
+                        text=str(number),
+                        fill="#F5D7A1",
+                        font=("Arial", 10, "bold")
+                    )
 
     def clicked(self, event, tag, object, canvas, world_coordinates):
-        self.room_state.set_state_object("key_shelf", "key_shelf1", "active")
+        #self.room_state.set_state_object("key_shelf", "key_shelf1", "active")
         if self.room_state.get_state_object("key_shelf","key_shelf1") == "active":
             self.key_shelf_coordinates[self.draw_index][0] = "#777877"
             graphics.draw(canvas,[self.key_shelf_coordinates[self.draw_index]],shift_coordinates=self.shift_coordinates)
+            x = self.key_shelf_coordinates[self.draw_index][4][0]+0.2
+            y = self.key_shelf_coordinates[self.draw_index][4][1]+0.15
+            z = self.key_shelf_coordinates[self.draw_index][4][2]
+            self.key.draw(canvas,(x, y, z))
+
             

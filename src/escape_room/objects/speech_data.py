@@ -106,7 +106,7 @@ guest_book_content = [
     Sincerely,    
     from a family from Manchester
     """,
-    f"""20th April, 1879
+    f"""19th April, 1879
     I was working in London and I stayed at the Regency by Nestor hotel for a few days.
     I advice everyone to be careful when staying at this hotel.
     It might seem safe, but I had a very bad experience here. 
@@ -123,7 +123,7 @@ room_numbers = [10, 11, 12, 13,
 guests_room_numbers = random.sample(room_numbers, 4)
 
 hotel_receptionist_room_info = f"""
-[GAMESTATE: They might ask about the guests from the guestbook and their room numbers. You are allowed to share this information. The room numbers are as follows:
+[GAMESTATE: They might ask about the guests from the guestbook and their room numbers. You are allowed to share this information. Please use numerals instead of spelling out numbers. The room numbers are as follows:
 Anne and John from Liverpool who wrote at the 1st March, 1879: room number {guests_room_numbers[0]}
 The guest who wrote at the 15th March, 1879: room number {guests_room_numbers[1]}
 The family from Manchester that wrote at the 7th April, 1879: room number {guests_room_numbers[2]}
