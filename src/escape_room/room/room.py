@@ -123,7 +123,7 @@ class Room(tkinter.Frame):
             door.is_open = False        
 
     # initialize room with all relevant settings
-    def init_room(self,game_client,room_data = room_data.hotel_room_10,next_room=False): # start_room
+    def init_room(self,game_client,room_data = room_data.start_room,next_room=False): # start_room
         if not next_room:
             self.player_name = None
             self.player_icon_number = None
@@ -477,6 +477,10 @@ class Room(tkinter.Frame):
             window.draw_sky(self.canvas_area, window_corners)
             graphics.draw(self.canvas_area,window.window_coordinates,shift_coordinates=window.shift_coordinates)
 
+        # draw the pillars
+        for pillar in self.pillar:
+            pillar.draw(self.canvas_area)
+
         # draw the safes (should be behind the pictures, so that the player can see the picture first)
         for safe in self.safe:
             safe.draw(self.canvas_area)
@@ -488,6 +492,10 @@ class Room(tkinter.Frame):
         # draw the carpets
         for carpet in self.carpet:
             carpet.draw(self.canvas_area)
+
+        # draw the pictures
+        for picture in self.picture:
+            picture.draw(self.canvas_area, tag="picture")
 
         # draw the fireplaces
         for fireplace in self.fireplace:
@@ -557,9 +565,7 @@ class Room(tkinter.Frame):
         for bench in self.bench:
             bench.draw()
 
-        # draw the pillars
-        for pillar in self.pillar:
-            pillar.draw(self.canvas_area)
+        
 
         # draw the lift door
         for lift_door in self.lift_door:

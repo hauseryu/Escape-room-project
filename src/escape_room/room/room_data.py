@@ -179,12 +179,23 @@ hotel_lobby = {
                 ],
         "chandelier": [[(6, 8, 6),"chandelier1"],
                 ],        
-        "key_shelf": [[(2.5, 1.5, 10.0),"key_shelf1"],
+        "key_shelf": [[(2.5, 1.5, 10.0),"key_shelf1","key3"],
+                ],
+        "key": [{"coord": (0.5,1.25,5.0),"unique_id": "key3",
+                 "check_action_draw": "check_key_shelf_open","allow_transfer": True,"change_size":(30,40)}
                 ],
         "picture": [{"coord":(2, 1.1, 9),"image": "desk_bell.png", "is_riddle": False,  # (desk bell to call for hotel receptionist)
                      "direction": "right","unique_id": "picture1", "pic_move_coord": (1040,625), "draw_frame": False,
                      "is_clickable": True,"pic_resize": (35,41),
-                     "action_sequence": "call_hotel_receptionist"}
+                     "action_sequence": "call_hotel_receptionist"},
+                    {"coord":(0.5,1,2),"image": "grand_piano.png", "is_riddle": False,  
+                     "direction": "front","unique_id": "piano1", "pic_move_coord": (1150,570),
+                     "pic_resize": (400, 267),
+                     "draw_frame": False},
+                    {"coord":(0.5,1,2),"image": "lounge_set.png", "is_riddle": False,  
+                    "direction": "front","unique_id": "piano1", "pic_move_coord": (280,750),
+                    "pic_resize": (400, 267),
+                    "draw_frame": False},
                 ],
         "lift_door": [[(0, 0, 4),"lift_door1",4,"hotel_lift","check_lift_door_activation"],
                 ]
