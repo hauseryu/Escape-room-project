@@ -311,10 +311,14 @@ def lighten_room(action_mgr):
     canvas.delete("bubble")
     action_mgr.execute_next_action()
 
-def goto_next_room(action_mgr,next_room):
+def goto_next_room(action_mgr,next_room=None):
+    if next_room == None:
+        print("[DEBUG] No next room specified. Go back to previous room.")
+        next_room = parameter_container.get("current_room")
     next_room_callback = ContextManager().get_next_room_callback()
     if next_room_callback != None:
         next_room_callback(next_room,True) # execute room switch            
+    action_mgr.execute_next_action()
 
 # helper functions
 action_data_dictionary = None
@@ -435,6 +439,19 @@ def check_inventory_contains(action_mgr,name,unique_id):
     if inv.objectInInventory(name,unique_id,player):
         return False
     return True
+
+def check_hotel_room(action_mgr,unique_id):
+    correct_room_number = str(ContextManager().get_correct_room_number())    
+    door_unique_id = ContextManager().get_door_unique_id()
+    room_number = door_unique_id.split("_")[-1]  # Extract the room number from the unique ID
+    if correct_room_number == room_number:
+        inventory = ContextManager().get_inventory()
+        (_, selected_unique_id, _) = inventory.getSelectedObject()
+        if selected_unique_id == unique_id:
+            current_room = ContextManager().get_room()
+            parameter_container["current_room"] = current_room.room_data["room_name"]
+            return True
+    return False
 
 # factory to create manager instances
 def action_mgr_create():

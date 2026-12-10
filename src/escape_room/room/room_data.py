@@ -182,12 +182,23 @@ hotel_lobby = {
                 ],
         "chandelier": [[(6, 8, 6),"chandelier1"],
                 ],        
-        "key_shelf": [[(2.5, 1.5, 10.0),"key_shelf1"],
+        "key_shelf": [[(2.5, 1.5, 10.0),"key_shelf1","key3"],
+                ],
+        "key": [{"coord": (0.5,1.25,5.0),"unique_id": "key3",
+                 "check_action_draw": "check_key_shelf_open","allow_transfer": True,"change_size":(30,40)}
                 ],
         "picture": [{"coord":(2, 1.1, 9),"image": "desk_bell.png", "is_riddle": False,  # (desk bell to call for hotel receptionist)
                      "direction": "right","unique_id": "picture1", "pic_move_coord": (1040,625), "draw_frame": False,
                      "is_clickable": True,"pic_resize": (35,41),
-                     "action_sequence": "call_hotel_receptionist"}
+                     "action_sequence": "call_hotel_receptionist"},
+                    {"coord":(0.5,1,2),"image": "grand_piano.png", "is_riddle": False,  
+                     "direction": "front","unique_id": "piano1", "pic_move_coord": (1150,570),
+                     "pic_resize": (400, 267),
+                     "draw_frame": False},
+                    {"coord":(0.5,1,2),"image": "lounge_set.png", "is_riddle": False,  
+                    "direction": "front","unique_id": "piano1", "pic_move_coord": (280,750),
+                    "pic_resize": (400, 267),
+                    "draw_frame": False},
                 ],
         "lift_door": [[(0, 0, 4),"lift_door1",4,"hotel_lift","check_lift_door_activation"],
                 ]
@@ -229,10 +240,10 @@ hotel_floor1 = {
         "room": (0,0,0), #front: corner left bottom (x/y/z coordinates)
         "door": [
                  [(2, 0, 2.2), "brown", "left", "door1", 
-                  True, True, False, "hotel_room","door1","enter_room_conditionally"], # door1: player door, can be opened
-                 [(3.8, 0, 4), "brown", "front", "door2", True, True, False, "hotel_room","door2","enter_room_conditionally"],
-                 [(6.3, 0, 2), "brown", "front", "door3", True, True, False, "hotel_room","door3","enter_room_conditionally"],
-                 [(8, 0, 1.5), "brown", "right", "door4", True, True, False, "hotel_room","door4","enter_room_conditionally"],
+                  True, True, False, "hotel_room","door_10",None,"check_hotel_room"], # door1: player door, can be opened
+                 [(3.8, 0, 4), "brown", "front", "door2", True, True, False, "hotel_room","door_11",None,"check_hotel_room"],
+                 [(6.3, 0, 2), "brown", "front", "door3", True, True, False, "hotel_room","door_12",None,"check_hotel_room"],
+                 [(8, 0, 1.5), "brown", "right", "door4", True, True, False, "hotel_room","door_13",None,"check_hotel_room"],
                 ],      
         "lift_door": [[(0, 0, 0.2),"lift_door1",1,"hotel_lift",None,1], # 1 => set lift floor to 1 (hotel floor 1) when lift door is opened
                 ],       
@@ -269,10 +280,10 @@ hotel_floor2 = {
         "room": (0,0,0), #front: corner left bottom (x/y/z coordinates)
         "door": [
                  [(2, 0, 2.2), "brown", "left", "door1", 
-                  True, True, False, "hotel_room","door1","enter_room_conditionally"], # door1: player door, can be opened
-                 [(3.8, 0, 4), "brown", "front", "door2", True, True, False, "hotel_room","door2","enter_room_conditionally"],
-                 [(6.3, 0, 2), "brown", "front", "door3", True, True, False, "hotel_room","door3","enter_room_conditionally"],
-                 [(8, 0, 1.5), "brown", "right", "door4", True, True, False, "hotel_room","door4","enter_room_conditionally"],
+                  True, True, False, "hotel_room","door_20",None,"check_hotel_room"], # door1: player door, can be opened
+                 [(3.8, 0, 4), "brown", "front", "door2", True, True, False, "hotel_room","door_21",None,"check_hotel_room"],
+                 [(6.3, 0, 2), "brown", "front", "door3", True, True, False, "hotel_room","door_22",None,"check_hotel_room"],
+                 [(8, 0, 1.5), "brown", "right", "door4", True, True, False, "hotel_room","door_23",None,"check_hotel_room"],
                 ],      
         "lift_door": [[(0, 0, 0.2),"lift_door1",2,"hotel_lift",None,2], # 2 => set lift floor to 2 (hotel floor 2) when lift door is opened                          
                 ],    
@@ -309,10 +320,10 @@ hotel_floor3 = {
         "room": (0,0,0), #front: corner left bottom (x/y/z coordinates)
         "door": [
                  [(2, 0, 2.2), "brown", "left", "door1", 
-                  True, True, False, "hotel_room","door1","enter_room_conditionally"], # door1: player door, can be opened
-                 [(3.8, 0, 4), "brown", "front", "door2", True, True, False, "hotel_room","door2","enter_room_conditionally"],
-                 [(6.3, 0, 2), "brown", "front", "door3", True, True, False, "hotel_room","door3","enter_room_conditionally"],
-                 [(8, 0, 1.5), "brown", "right", "door4", True, True, False, "hotel_room","door4","enter_room_conditionally"],
+                  True, True, False, "hotel_room","door_30",None,"check_hotel_room"], # door1: player door, can be opened
+                 [(3.8, 0, 4), "brown", "front", "door2", True, True, False, "hotel_room","door_31",None,"check_hotel_room"],
+                 [(6.3, 0, 2), "brown", "front", "door3", True, True, False, "hotel_room","door_32",None,"check_hotel_room"],
+                 [(8, 0, 1.5), "brown", "right", "door4", True, True, False, "hotel_room","door_33",None,"check_hotel_room"],
                 ],      
         "lift_door": [[(0, 0, 0.2),"lift_door1",3,"hotel_lift",None,3], # 3 => set lift floor to 3 (hotel floor 3) when lift door is opened                          
                 ],   
@@ -349,10 +360,10 @@ hotel_floor4 = {
         "room": (0,0,0), #front: corner left bottom (x/y/z coordinates)
         "door": [
                  [(2, 0, 2.2), "brown", "left", "door1", 
-                  True, True, False, "hotel_room","door1","enter_room_conditionally"], # door1: player door, can be opened
-                 [(3.8, 0, 4), "brown", "front", "door2", True, True, False, "hotel_room","door2","enter_room_conditionally"],
-                 [(6.3, 0, 2), "brown", "front", "door3", True, True, False, "hotel_room","door3","enter_room_conditionally"],
-                 [(8, 0, 1.5), "brown", "right", "door4", True, True, False, "hotel_room","door4","enter_room_conditionally"],
+                  True, True, False, "hotel_room","door_40",None,"check_hotel_room"], # door1: player door, can be opened
+                 [(3.8, 0, 4), "brown", "front", "door2", True, True, False, "hotel_room","door_41",None,"check_hotel_room"],
+                 [(6.3, 0, 2), "brown", "front", "door3", True, True, False, "hotel_room","door_42",None,"check_hotel_room"],
+                 [(8, 0, 1.5), "brown", "right", "door4", True, True, False, "hotel_room","door_43",None,"check_hotel_room"],
                 ],      
         "lift_door": [[(0, 0, 0.2),"lift_door1",4,"hotel_lift",None,4], # 4 => set lift floor to 4 (hotel floor 4) when lift door is opened                        
                 ],       
@@ -389,10 +400,10 @@ hotel_floor5 = {
         "room": (0,0,0), #front: corner left bottom (x/y/z coordinates)
         "door": [
                  [(2, 0, 2.2), "brown", "left", "door1", 
-                  True, True, False, "hotel_room","door1","enter_room_conditionally"], # door1: player door, can be opened
-                 [(3.8, 0, 4), "brown", "front", "door2", True, True, False, "hotel_room","door2","enter_room_conditionally"],
-                 [(6.3, 0, 2), "brown", "front", "door3", True, True, False, "hotel_room","door3","enter_room_conditionally"],
-                 [(8, 0, 1.5), "brown", "right", "door4", True, True, False, "hotel_room","door4","enter_room_conditionally"],
+                  True, True, False, "hotel_room","door_50",None,"check_hotel_room"], # door1: player door, can be opened
+                 [(3.8, 0, 4), "brown", "front", "door2", True, True, False, "hotel_room","door_51",None,"check_hotel_room"],
+                 [(6.3, 0, 2), "brown", "front", "door3", True, True, False, "hotel_room","door_52",None,"check_hotel_room"],
+                 [(8, 0, 1.5), "brown", "right", "door4", True, True, False, "hotel_room","door_53",None,"check_hotel_room"],
                 ],      
         "lift_door": [[(0, 0, 0.2),"lift_door1",5,"hotel_lift",None,5], # 5 => set lift floor to 5 (hotel floor 5) when lift door is opened                          
                 ],       
@@ -428,7 +439,7 @@ hotel_room = {
         "room": (0,0,0), #front: corner left bottom (x/y/z coordinates)
         "door": [
                  [(0, 0, 0), "brown", "left", "door1", 
-                  True, True, True, "","door1"], # door1: player door, can be opened
+                  True, True, True, "","door1","return_to_hotel_floor"], # door1: player door, can be opened
                 ],
         "key":  [{"coord": (7.2,1.5,2.0),"unique_id": "key3",
                  "check_action_draw": "check_safe_open","allow_transfer": False}], 

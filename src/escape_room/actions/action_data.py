@@ -43,8 +43,15 @@ check_metal_cassette_open = [
     [action.check_object_state,"metal_cassette","metal_cassette1","opened"] 
 ]
 
+check_key_shelf_open = [
+    [action.check_object_state,"key_shelf","key_shelf1","active"]]
+
 check_client_not_yet_in_room = [
     [action.check_figure_not_yet_in_room,"Mortimer Jackson"] 
+]
+
+check_hotel_room = [
+    [action.check_hotel_room,"key3"]
 ]
 
 # specific action sequences
@@ -275,6 +282,10 @@ next_room_secret_room = [
     [action.show_picture,"picture24"], # show magnifying glass big  
     [action.time_elapse,2],
     [action.goto_next_room,"doorway"],
+]
+
+return_to_hotel_floor = [
+    [action.goto_next_room], # return to hotel floor (no specific door, just return to previous room
 ]
 
 game_over = [

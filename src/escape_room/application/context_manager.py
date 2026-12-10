@@ -26,6 +26,8 @@ class ContextManager():
             self.current_speech_bubble = None
             self.current_dialog = None
             self.chatbot_callback = None
+            self.correct_room_number = None
+            self.door_unique_id = None
             
     @staticmethod
     def get_image_path() -> Path:
@@ -152,3 +154,15 @@ class ContextManager():
 
     def get_check_string(self):
         return self.check_string
+
+    def set_correct_room_number(self,room_number):
+        self.correct_room_number = room_number  
+
+    def get_correct_room_number(self):
+        return self.correct_room_number
+
+    def set_door_unique_id(self,door_unique_id):
+        self.door_unique_id = door_unique_id
+
+    def get_door_unique_id(self):
+        return self.door_unique_id
