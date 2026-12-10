@@ -76,6 +76,10 @@ class Door:
             self.action_sequence = room_data["door"][index][9] # action sequence assigned?
         except:
             self.action_sequence = None
+        try:
+            self.check_action_sequence = room_data["door"][index][10] # check action sequence assigned?
+        except:
+            self.check_action_sequence = None
 
         # set attributes
         self.position = tuple(coord)
@@ -154,6 +158,12 @@ class Door:
         
         if object_type != "key":
             return False
+
+        if self.check_action_sequence!=None:
+            ContextManager().set_door_unique_id(self.unique_id)
+            result = ContextManager().get_action_manager().execute_action_sequence(self.check_action_sequence)
+            if not result:
+                return False
 
         if self.is_player_door and object_owner == self.player_name:
             return True

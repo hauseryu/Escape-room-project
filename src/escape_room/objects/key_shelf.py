@@ -37,6 +37,7 @@ class KeyShelf():
                         10, 11, 12, 13,
                         6, 7, 8, 9]    
         self.correct_room_number = speech_data.guests_room_numbers[3]
+        ContextManager().set_correct_room_number(self.correct_room_number)
         index = self.room_numbers.index(self.correct_room_number)
         print(f"guest room number: {self.correct_room_number}")
         self.draw_index = draw_indexes[index]

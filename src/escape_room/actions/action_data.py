@@ -50,6 +50,10 @@ check_client_not_yet_in_room = [
     [action.check_figure_not_yet_in_room,"Mortimer Jackson"] 
 ]
 
+check_hotel_room = [
+    [action.check_hotel_room,"key3"]
+]
+
 # specific action sequences
 sherlock_client_talk = [
     [action.figure_talks,"Mortimer Jackson",speech_data.story_mortimer_jackson, "Sherlock Holmes", 
@@ -278,6 +282,10 @@ next_room_secret_room = [
     [action.show_picture,"picture24"], # show magnifying glass big  
     [action.time_elapse,2],
     [action.goto_next_room,"doorway"],
+]
+
+return_to_hotel_floor = [
+    [action.goto_next_room], # return to hotel floor (no specific door, just return to previous room
 ]
 
 game_over = [
