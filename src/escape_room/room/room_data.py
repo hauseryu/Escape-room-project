@@ -145,7 +145,7 @@ hotel_entrance = {
         "room": (0,0,0), #front: corner left bottom (x/y/z coordinates)
         "door": [[(0, 0, 0.7), "brown", "left", "red_door", True, True, True, "living_room_221b","door1"],
                 ],                         
-        "hotel_door": [[(3.2, 0, 4),"hotel_door1","hotel_lobby","check_hotel_door_activation"],  # -> next room
+        "hotel_door": [[(3.2, 0, 4),"hotel_door1","hotel_lobby","front","check_hotel_door_activation"],  # -> next room
                 ], 
         "picture": [
                     {"coord":(0.5,1,2),"image": "hotel_logo.png", "is_riddle": False,  
@@ -178,7 +178,7 @@ hotel_lobby = {
         "reception_desk": [[(2.5, 0, 9),"reception_desk1"],
                 ],
         "carpet": [["#91261f", (2.5, 0, 8),(2.5, 0, 6.5),(9.5, 0, 6.5),(9.5, 0, 8),"carpet1"],["#91261f", (6.5, 0, 0),(8.5, 0, 0),(8.5, 0, 8),(6.5, 0, 8),"carpet2"],
-                   ["#91261f", (0, 0, 4),(6.5, 0, 4),(6.5, 0, 5.5),(0, 0, 5.5),"carpet3"],
+                   ["#91261f", (0, 0, 4),(6.5, 0, 4),(6.5, 0, 5.5),(0, 0, 5.5),"carpet3"], ["#91261f", (8.5, 0, 3.2),(15, 0, 3.2),(15, 0, 5.2),(8.5, 0, 5.2),"carpet4"],
                 ],
         "chandelier": [[(6, 8, 6),"chandelier1"],
                 ],        
@@ -201,7 +201,9 @@ hotel_lobby = {
                     "draw_frame": False},
                 ],
         "lift_door": [[(0, 0, 4),"lift_door1",4,"hotel_lift","check_lift_door_activation"],
-                ]
+                ],
+        "hotel_door": [[(13.8, 0, 4.2),"hotel_door1","hotel_entrance","right",None], 
+                ], 
 }
 
 hotel_lift = {  
