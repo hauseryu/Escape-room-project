@@ -104,7 +104,7 @@ class HotelDoor():
                 print("[DEBUG] opening hotel door not allowed!")
                 return
             canvas.delete(tag)
-            self.state = 1 # now open
+            self.state = "active" # now open
             self.room_state.set_state_object("hotel_door",self.unique_id,self.state)
             self.draw(canvas)
             if self.next_room_callback != None:
