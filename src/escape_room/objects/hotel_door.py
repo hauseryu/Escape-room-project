@@ -14,7 +14,8 @@ class HotelDoor():
         self.room_state = room_state
         self.next_room_callback = next_room_callback
         self.next_room = room_data["hotel_door"][index][2]
-        self.check_action = room_data["hotel_door"][index][3]
+        self.position = room_data["hotel_door"][index][3]
+        self.check_action = room_data["hotel_door"][index][4]
 
         # set attributes
         self.shift_coordinates = shift_coordinates
@@ -75,6 +76,14 @@ class HotelDoor():
             ["#A88448", (4.81, 1.60, 2.97), (4.77, 1.65, 2.97), (4.77, 1.65, 2.89), (4.81, 1.60, 2.89)], # Right handle top mount
             ["#A88448", (4.81, 0.65, 2.97), (4.77, 0.70, 2.97), (4.77, 0.70, 2.89), (4.81, 0.65, 2.89)], # Right handle bottom mount
         ]
+
+        if self.position == "right":
+            for i in range(len(self.hotel_door_coordinates)):
+                for j in range(1,5):
+                    self.hotel_door_coordinates[i][j] = (self.hotel_door_coordinates[i][j][2], self.hotel_door_coordinates[i][j][1], self.hotel_door_coordinates[i][j][0])
+            for i in range(len(self.hotel_door_open_70_coordinates)):
+                for j in range(1,5):
+                    self.hotel_door_open_70_coordinates[i][j] = (self.hotel_door_open_70_coordinates[i][j][2], self.hotel_door_open_70_coordinates[i][j][1], self.hotel_door_open_70_coordinates[i][j][0])
 
     def draw(self, canvas):
         # draw outline
