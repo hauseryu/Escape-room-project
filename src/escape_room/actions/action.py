@@ -110,8 +110,9 @@ def set_dark_mode_picture(action_mgr,unique_id):
 def figure_disappears(action_mgr,figure):
     print(f"[DEBUG] Person disappears: {figure}")
     obj = ContextManager().get_room().get_figure(figure)
-    obj.remove_image(ContextManager().get_canvas())
-    ContextManager().get_room().remove_figure(figure)
+    if obj != None:
+        obj.remove_image(ContextManager().get_canvas())
+        ContextManager().get_room().remove_figure(figure)
     action_mgr.execute_next_action()
                    
 def figure_talks(action_mgr,figure,speech,player_role,action_data=None,

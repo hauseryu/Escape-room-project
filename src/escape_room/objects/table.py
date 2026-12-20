@@ -3,7 +3,7 @@ from src.escape_room.gui_utilities import graphics
 class Table():
     def __init__(self, room_data, index, room_state):
         coord = room_data["table"][index][0] # get table coordinates (first element in list)
-        unique_id = room_data["chair"][index][1] # unique identifier
+        unique_id = room_data["table"][index][1] # unique identifier
         shift_coord = (coord[0]-7.55,coord[1]-0.67,coord[2]-3.75)        
         self.shift_coordinates = shift_coord
         self.room_state = room_state

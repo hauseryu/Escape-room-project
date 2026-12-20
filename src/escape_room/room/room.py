@@ -37,6 +37,7 @@ from src.escape_room.objects.reception_desk import ReceptionDesk
 from src.escape_room.objects.key_shelf import KeyShelf
 from src.escape_room.objects.lift_door import LiftDoor
 from src.escape_room.objects.lift import Lift
+from src.escape_room.objects.square import Square
 from src.escape_room.objects.inventory_item import InventoryItem
 from src.escape_room.toolbar.menu import Menu
 from src.escape_room.application.context_manager import ContextManager
@@ -117,13 +118,14 @@ class Room(tkinter.Frame):
         self.key_shelf = []
         self.lift_door = []
         self.lift = []
+        self.square = []
         ContextManager().set_clock(self.clock)
 
         for door in self.door:
             door.is_open = False        
 
     # initialize room with all relevant settings
-    def init_room(self,game_client,room_data = room_data.hotel_lobby,next_room=False): # start_room
+    def init_room(self,game_client,room_data = room_data.secret_room,next_room=False): # start_room
         if not next_room:
             self.player_name = None
             self.player_icon_number = None
@@ -377,6 +379,12 @@ class Room(tkinter.Frame):
                 obj = LiftDoor(room_data,index,self.room_state,next_room_callback=self.next_room_callback)
                 self.lift_door.append(obj)
         except KeyError: pass
+        # create square
+        try:
+            for index,square in enumerate(self.room_data["square"]):
+                obj = Square(room_data,index)
+                self.square.append(obj)
+        except KeyError: pass
         # create lift 
         try:
             for index,lift in enumerate(self.room_data["lift"]):
@@ -451,6 +459,10 @@ class Room(tkinter.Frame):
         for lift in self.lift:
             lift.draw(self.canvas_area)
 
+        # draw the square
+        for square in self.square:
+            square.draw(self.canvas_area)
+
         # draw the doors
         for index,door in enumerate(self.door):
             door.draw(self.canvas_area, globals.canvas_width, globals.canvas_height)
@@ -493,6 +505,10 @@ class Room(tkinter.Frame):
         for carpet in self.carpet:
             carpet.draw(self.canvas_area)
 
+        # draw the table
+        for table in self.table:
+            table.draw(self.canvas_area)
+
         # draw the pictures
         for picture in self.picture:
             picture.draw(self.canvas_area, tag="picture")
@@ -529,10 +545,6 @@ class Room(tkinter.Frame):
         for clock in self.clock:
             clock.draw()
 
-        # draw the table
-        for table in self.table:
-            table.draw(self.canvas_area)
-
         # draw the key
         for key in self.key:
             key.draw(self.canvas_area)
@@ -564,8 +576,6 @@ class Room(tkinter.Frame):
         # draw the benchs
         for bench in self.bench:
             bench.draw()
-
-        
 
         # draw the lift door
         for lift_door in self.lift_door:
