@@ -7,8 +7,10 @@ FLOOR_TEXTURE = IMAGE_DIR / "weathered_brown_planks1.jpg"
 WALL_TEXTURE = IMAGE_DIR / "woodchip_texture.jpg"
 DARK_WALL_TEXTURE = IMAGE_DIR / "dark-wall-texture.png"
 PEBBLE_FLOOR_TEXTURE = IMAGE_DIR / "pebble_floor_texture.jpg"
+SAND_STONE_TEXTURE = IMAGE_DIR / "sand_stone_texture.jpg"
 STONE_PAVEMENT_TEXTURE = IMAGE_DIR / "stone_pavement_texture1.jpg"
 STONE_PAVEMENT_TEXTURE2 = IMAGE_DIR / "stone_pavement_texture2.jpg"
+STONE_WALL_TEXTURE = IMAGE_DIR / "stone_wall_texture.jpg"
 BRICK_WALL = IMAGE_DIR / "brick_wall.jpg"
 MARBLE_TEXTURE = IMAGE_DIR / "marble_texture.jpg"
 MOSAIC_TEXTURE = IMAGE_DIR / "mosaic_texture.jpg"
@@ -308,5 +310,57 @@ room_coord = {
                      (5, 3, 4), 
                      (0, 3, 4)]                     
                     ]
-                     }                                    
+                     },                                    
+    "secret_room": {
+                    "vanishing_point": {"x": 3},
+                    "coord": [
+                    [("white",PEBBLE_FLOOR_TEXTURE), # #8B4513
+                     (0,0,0), # floor 
+                     (8,0,0), 
+                     (8,0,2), 
+                     (0,0,2)],
+                    [("white",STONE_WALL_TEXTURE),
+                     (0,0,0), # wall left (until 4 meters deep)
+                     (0,3,0), 
+                     (0,3,3), 
+                     (0,0,3)],
+                    [("white",STONE_WALL_TEXTURE),
+                     (8,0,0), # wall right
+                     (8,3,0), 
+                     (8,3,2), 
+                     (8,0,2)],
+                    [("white",SAND_STONE_TEXTURE),
+                     (0,3,0), # ceiling
+                     (8,3,0), 
+                     (8,3,2), 
+                     (0,3,2)],
+                    # part 2: wall right
+                    [("white",STONE_WALL_TEXTURE),
+                     (8,0,2), # wall right upfront
+                     (5,0,2), 
+                     (5,3,2), 
+                     (8,3,2)],
+                     # part 3: back part of room
+                     [("white",PEBBLE_FLOOR_TEXTURE), # #8B4513
+                     (0,0,2), # floor
+                     (5,0,2), 
+                     (5,0,3), 
+                     (0,0,3)],
+                    [("white",STONE_WALL_TEXTURE),
+                     (5,0,2), # wall right
+                     (5,3,2), 
+                     (5,3,3), 
+                     (5,0,3)],
+                    [("white",SAND_STONE_TEXTURE),
+                     (0,3,2), # ceiling
+                     (5,3,2), 
+                     (5,3,3), 
+                     (0,3,3)],
+                    [("white",STONE_WALL_TEXTURE), # back wall
+                     (0, 0, 3), 
+                     (5, 0, 3), 
+                     (5, 3, 3), 
+                     (0, 3, 3)]                     
+                    ]
+                     },                          
 }

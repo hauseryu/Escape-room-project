@@ -38,7 +38,7 @@ mystery_room = {
                 ],                
         "light": [[(3.89, 3, 1.92),"light1"] # light1
                 ],
-        "table": [[(4.75, 0.67, 2.75)] # table 1 7.55
+        "table": [[(4.75, 0.67, 2.75),"table1"] # table 1 7.55
                 ],
         "chair": [ [(1.50,0,1.35),"right","chair1"] #  
                 ],
@@ -68,7 +68,7 @@ living_room_221b = {
                 [(6.5, 0, 4), "brown", "front", "brown_door", True, True, False, "","door4"],
                 [(8, 0, 3.8), "black", "right", "black_door", True, True, True, "hotel_entrance","door3"],
                 ],                         
-        "table": [[(8, 0, 3)]
+        "table": [[(8, 0, 4),"table1"]
                 ],
         "chair": [[(4.00,0,2.00),"front","chair1"] 
                 ],
@@ -556,6 +556,58 @@ hotel_room = {
                 ]              
 }
 
+
+secret_room = {  
+        "room_name": "secret_room",
+        "room_coordinates": "secret_room",
+        "room": (0,0,0), #front: corner left bottom (x/y/z coordinates)
+        "picture": [
+                 {"coord":(0.5,1,2),"image": "ladder_scaled.png", "is_riddle": False,  
+                  "direction": "front","unique_id": "picture1", "pic_move_coord": (280,230), 
+                  "pic_resize": (303,920), # original size: 455, 1381 
+                  "draw_frame": False},  
+                 {"coord":(0.5,1,2),"image": "scales.png", "is_riddle": False,  
+                  "direction": "front","unique_id": "picture2", "pic_move_coord": (700,620), 
+                  "pic_resize": (211,211), # original size: 1246, 1246 
+                  "draw_frame": False},  
+                 {"coord":(0.5,1,2),"image": "hotel_manager_portray.jpg", "is_riddle": False,  
+                  "direction": "front","unique_id": "picture3", "pic_move_coord": (1400,500), 
+                  "pic_resize": (180,180), # original size: 564, 564 
+                  "draw_frame": False, "is_clickable": True, "action_sequence": "set_manager_portray"},  
+                 {"coord":(0.5,1,2),"image": "hotel_receptionist_portray.jpg", "is_riddle": False,  
+                  "direction": "front","unique_id": "picture4", "pic_move_coord": (1600,500), 
+                  "pic_resize": (180,180), # original size: 564, 564 
+                  "draw_frame": False, "is_clickable": True, "action_sequence": "set_receptionist_portray"},  
+                 {"coord":(0.5,1,2),"image": "hotel_portier_portray.jpg", "is_riddle": False,  
+                  "direction": "front","unique_id": "picture5", "pic_move_coord": (1400,700), 
+                  "pic_resize": (180,180), # original size: 564, 564 
+                  "draw_frame": False, "is_clickable": True, "action_sequence": "set_portier_portray"},  
+                 {"coord":(0.5,1,2),"image": "chambermaid_portray.jpg", "is_riddle": False,  
+                  "direction": "front","unique_id": "picture6", "pic_move_coord": (1600,700), 
+                  "pic_resize": (180,180), # original size: 564, 564 
+                  "draw_frame": False, "is_clickable": True, "action_sequence": "set_chambermaid_portray"},  
+                 {"coord":(0.5,1,2),"image": "room_bell.png", "is_riddle": False,  
+                  "direction": "front","unique_id": "picture7", "pic_move_coord": (1880,500), 
+                  "pic_resize": (99,183), # original size: 99, 183 
+                  "draw_frame": False, "is_clickable": True, "action_sequence": "ring_secret_room_bell"},  
+                  ],
+        "table": [[(3, 0.5, 3),"table1",] 
+                ],
+        "square": [[(1, 3, 1), "square1",
+                    ["#3F0202",
+                     (0.3, 3, 1),
+                     (1.3, 3, 1),
+                     (1.3, 3, 1.6),
+                     (0.3, 3, 1.6)]],
+                   [(1, 3, 1), "square2",
+                    ["#0C0C0C",
+                     (0.35, 3, 1.05),
+                     (1.25, 3, 1.05),
+                     (1.25, 3, 1.55),
+                     (0.35, 3, 1.55)]],
+                ]
+}
+        
 all_rooms = {
         "start_room": start_room,
         "mystery_room": mystery_room,
@@ -570,5 +622,6 @@ all_rooms = {
         "hotel_floor3": hotel_floor3,
         "hotel_floor4": hotel_floor4,
         "hotel_floor5": hotel_floor5,
+        "secret_room": secret_room,
         "hotel_room": hotel_room
 }

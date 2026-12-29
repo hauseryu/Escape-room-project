@@ -61,12 +61,48 @@ story_hotel_receptionist2 = {
                     'story_index': 4
 }
 
+story_secret_room_receptionist = {
+                    'text': f"""
+                    Dear sir, how can I help you?
+                    """,
+                    'name': 'story_secret_room_receptionist',
+                    'story_index': 5
+}
+
+story_secret_room_manager = {
+                    'text': f"""
+                    Dear sir, how can I help you?
+                    """,
+                    'name': 'story_secret_room_manager',
+                    'story_index': 6
+}
+
+story_secret_room_chambermaid = {
+                    'text': f"""
+                    Dear sir, how can I help you?
+                    """,
+                    'name': 'story_secret_room_chambermaid',
+                    'story_index': 7
+}
+
+story_secret_room_portier = {
+                    'text': f"""
+                    Dear sir, how can I help you?
+                    """,
+                    'name': 'story_secret_room_portier',
+                    'story_index': 8
+}
+
 story_list = [
     story_mortimer_jackson,
     story_hotel_portier,
     story_lift_boy,
     story_hotel_receptionist1,
-    story_hotel_receptionist2
+    story_hotel_receptionist2,
+    story_secret_room_receptionist,
+    story_secret_room_manager,
+    story_secret_room_chambermaid,
+    story_secret_room_portier
 ]
 
 model_mapping = {
@@ -82,6 +118,22 @@ model_mapping = {
             "slm_location_path": "<hotel_lobby_talk_receptionist2>",
             "information_zone": 0,
             "non_player_character": 2},
+        "story_secret_room_receptionist": {
+            "slm_location_path": "<secret_room_talk_receptionist>",
+            "information_zone": 0,
+            "non_player_character": 3},
+        "story_secret_room_manager": {
+            "slm_location_path": "<secret_room_talk_manager>",
+            "information_zone": 0,
+            "non_player_character": 4},
+        "story_secret_room_chambermaid": {
+            "slm_location_path": "<secret_room_talk_chambermaid>",
+            "information_zone": 0,
+            "non_player_character": 5},
+        "story_secret_room_portier": {
+            "slm_location_path": "<secret_room_talk_portier>",
+            "information_zone": 0,
+            "non_player_character": 6}
 }
 
 guest_book_content = [
