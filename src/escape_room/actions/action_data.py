@@ -290,20 +290,56 @@ ring_secret_room_bell = [
     [action.figure_disappears,"Hotel_Portier"],    
     [action.skip_actions_if_false,2,action.check_object_state,"picture","picture7","receptionist"], # skip next action if receptionist is not present
     [action.figure_appears,"Hotel_Receptionist","hotel_receptionist.png",
-            300,200,1024,1536],
+            300,200,1024,1536,"secret_room_talk_hotel_receptionist"],
     [action.skip_actions_if_true,8,action.check_object_state,"picture","picture7","receptionist"], # skip next action if receptionist is not present
     [action.skip_actions_if_false,2,action.check_object_state,"picture","picture7","manager"], # skip next action if manager is not present
     [action.figure_appears,"Hotel_Manager","hotel_manager.png",
-            300,200,1024,1536],
+            300,200,1024,1536,"secret_room_talk_hotel_manager"],
     [action.skip_actions_if_true,5,action.check_object_state,"picture","picture7","manager"], # skip next action if receptionist is not present
     [action.skip_actions_if_false,2,action.check_object_state,"picture","picture7","chambermaid"], # skip next action if chambermaid is not present
     [action.figure_appears,"Hotel_Chambermaid","chambermaid.png",
-            300,200,1024,1536],
+            300,200,1024,1536,"secret_room_talk_hotel_chambermaid"],
     [action.skip_actions_if_true,2,action.check_object_state,"picture","picture7","chambermaid"], # skip next action if receptionist is not present
     [action.skip_actions_if_false,1,action.check_object_state,"picture","picture7","portier"], # skip next action if chambermaid is not present
     [action.figure_appears,"Hotel_Portier","hotel_portier.png",
-            300,200,1024,1536],
+            300,200,1024,1536,"secret_room_talk_hotel_portier"],
     [action.play_sound,"room_bell.wav"],
+]
+
+secret_room_talk_hotel_receptionist = [
+    [action.figure_talks,"Hotel_Receptionist",speech_data.story_secret_room_receptionist, "Sherlock Holmes", 
+     "secret_room_receptionist_disappears"],
+]
+
+secret_room_receptionist_disappears = [
+    [action.figure_disappears,"Hotel_Receptionist"], # client of Sherlock! 
+]
+
+secret_room_talk_hotel_manager = [
+    [action.figure_talks,"Hotel_Manager",speech_data.story_secret_room_manager, "Sherlock Holmes", 
+     "secret_room_manager_disappears"],
+]
+
+secret_room_manager_disappears = [
+    [action.figure_disappears,"Hotel_Manager"], # client of Sherlock! 
+]
+
+secret_room_talk_hotel_chambermaid = [
+    [action.figure_talks,"Hotel_Chambermaid",speech_data.story_secret_room_chambermaid, "Sherlock Holmes", 
+     "secret_room_chambermaid_disappears"],
+]
+
+secret_room_chambermaid_disappears = [
+    [action.figure_disappears,"Hotel_Chambermaid"], # client of Sherlock!   
+]
+
+secret_room_talk_hotel_portier = [
+    [action.figure_talks,"Hotel_Portier",speech_data.story_secret_room_portier, "Sherlock Holmes", 
+     "secret_room_portier_disappears"],
+]
+
+secret_room_portier_disappears = [
+    [action.figure_disappears,"Hotel_Portier"], # client of Sherlock!
 ]
 
 set_manager_portray = [
